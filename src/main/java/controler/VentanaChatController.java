@@ -51,7 +51,8 @@ public class VentanaChatController implements Initializable {
 
     private ClientSocket cliente;
     private ConexionThread hiloRecepcion;
-
+    private String modifciar; 
+    
     @Override
     public void initialize(URL url, ResourceBundle rb) { //se ejecuta al abrir la ventana 
         conDisconLabel.setText("Desconectado");
@@ -68,7 +69,7 @@ public class VentanaChatController implements Initializable {
                 return;
             }
             cliente = new ClientSocket();
-            if (cliente.conectar(puerto)) {
+            if (cliente.conectar(puerto)) { //SI esta lleno devuelve false y no se conecta
                 cliente.enviarMensaje(Mensaje.conexion(usuario));
                 conDisconLabel.setText("Conectado");
                 hiloRecepcion = new ConexionThread(cliente, this);
@@ -80,7 +81,7 @@ public class VentanaChatController implements Initializable {
             }
             
         } catch (NumberFormatException e) {
-            conDisconLabel.setText("Introduce un puerto válido");
+            conDisconLabel.setText("Introduce un puerto válido"); 
         }
     }
 

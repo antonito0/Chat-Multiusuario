@@ -9,8 +9,7 @@ import java.time.format.DateTimeFormatter;
 public class LogServidor {
 
     private static final String FICHERO = "servidor.log";
-    private static final DateTimeFormatter FORMATO =
-            DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
+    private static final DateTimeFormatter FORMATO =DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
 
     // Escribe una línea en el log (consola + fichero)
     // synchronized: solo un hilo a la vez puede escribir
@@ -21,6 +20,7 @@ public class LogServidor {
         System.out.println(linea);
 
         // Guardar en fichero (true = añadir al final, no sobrescribir)
+        //new FileWriter(FICHERO, true)) mira si esta creado ya y lo añade y sino crea el fichero 
         try (PrintWriter pw = new PrintWriter(new FileWriter(FICHERO, true))) {
             pw.println(linea);
         } catch (IOException e) {

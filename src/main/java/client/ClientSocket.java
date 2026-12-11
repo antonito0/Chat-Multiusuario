@@ -48,8 +48,7 @@ public class ClientSocket {
             salida.writeObject(mensaje);
             salida.flush();
         } catch (IOException e) {
-            System.out.println("Error al enviar el mensaje.");
-        }
+            System.out.println("Error al enviar el mensaje.");      }
     }
 
     // Recibir un mensaje del servidor(recibe un objeto Mensaje)
@@ -57,7 +56,8 @@ public class ClientSocket {
         try {
             return (Mensaje) entrada.readObject();
         } catch (IOException | ClassNotFoundException e) {
-            System.out.println("Error al recibir el mensaje.");
+            System.out.println("Error al recibir el mensaje."); //salta este error cuanod desconectamos el cliente ya que el socket se ha cerrado mientras seguia esperanod datos
+  
             return null;
         }
     }

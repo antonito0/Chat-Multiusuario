@@ -14,7 +14,7 @@ import java.net.ServerSocket;
 public class Servidor {
 
     private static final int PUERTO = 5000;
-    private  static final int MAX_CLIENTES = 10;
+    private  static final int MAX_CLIENTES = 3;
 
     // Lista de clientes conectados
     private static ArrayList<ClienteHandler> clientes = new ArrayList<>();
@@ -33,6 +33,7 @@ public class Servidor {
         System.out.println("Servidor iniciado en el puerto " + PUERTO);
 
         // Iniciar el monitor del servidor para el tiempo la clase MonitorServidor 
+        //Esta clase se encarga de mostrar información del servidor cada 10 segundos
         MonitorServidor monitor = new MonitorServidor(inicioServidor);
         monitor.start();
 
@@ -46,8 +47,8 @@ public class Servidor {
 
                 // Comprobar si hay espacio para el nuevo cliente
                 if (añadirCliente(cliente)) {
-                    // Iniciar el hilo del cliente
-                    cliente.enviarMensaje(new Mensaje(Mensaje.CONEXION_OK));
+                    // Iniciar el hilo del cliente 
+                    cliente.enviarMensaje(new Mensaje(Mensaje.CONEXION_OK)); // Enviar mensaje de conexión aceptada
                     cliente.start();
                     System.out.println("Nuevo cliente conectado. Clientes conectados: " + obtenerClientes().size());
                 } else {

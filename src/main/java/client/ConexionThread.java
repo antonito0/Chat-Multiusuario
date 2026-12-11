@@ -7,7 +7,7 @@ public class ConexionThread extends Thread { //el Thread permite ejecutar esta c
 
     private ClientSocket cliente; //representa la conexión del cliente con el servidor
     private VentanaChatController controlador; //comunica los mensajes recividos a la ventana
-
+    private String modificar2; 
     // Constructor
     public ConexionThread(ClientSocket cliente, VentanaChatController controlador) {
         this.cliente = cliente;
